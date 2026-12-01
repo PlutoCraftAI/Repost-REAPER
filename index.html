@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repost Reaper — Bulk Un-Repost TikTok Videos in Minutes</title>
+  <style>
+    :root {
+      --bg: #070b09;
+      --panel: #0e1612;
+      --border: #1b3325;
+      --green: #00ff66;
+      --green-soft: rgba(0, 255, 102, 0.12);
+      --text: #e9f6ee;
+      --muted: #84a892;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #102418 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 18px; font-weight: 800; color: var(--green); text-decoration: none; letter-spacing: 0.5px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--green); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      padding: 44px 0 36px;
+    }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block;
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn.primary { background: var(--green); color: #05120a; }
+    .btn.ghost { background: var(--panel); color: var(--text); border-color: var(--border); }
+    .meta { font-size: 12px; color: var(--muted); }
+    .preview-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 12px; font-weight: 700; color: var(--green); }
+    .stat-box { background: #080d0a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--green); }
+    .log-box {
+      background: #060907;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--green);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    section { padding: 32px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 26px; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 20px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .step-num { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); border: 1px solid var(--green); color: var(--green); font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tiers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } }
+    .tier.pro { border-color: var(--green); }
+    .price { font-size: 24px; font-weight: 800; color: var(--green); margin: 8px 0 14px; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    footer { padding-top: 28px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">Repost Reaper</a>
+      <div class="nav-links">
+        <a href="#install">How to Install</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a class="btn primary" href="repost-reaper.zip" download>Download Free</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <span class="pill">v1.1.2 Live • Chrome &amp; Chromebook Ready</span>
+        <h1>Wipe Old TikTok Reposts Automatically.</h1>
+        <p class="lead">Stop tapping un-repost one video at a time. Repost Reaper clears your TikTok Reposts tab hands-free with randomized human delays, keyword filters, and creator whitelists.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="repost-reaper.zip" download>Download Free (.ZIP)</a>
+          <a class="btn ghost" href="https://mickelly4.gumroad.com/l/qljxfx" target="_blank" rel="noopener">Get Reaper PRO</a>
+        </div>
+        <p class="meta">50 free repost wipes every day • No TikTok password required • Runs 100% in your browser</p>
+      </div>
+      <div class="preview-box">
+        <div class="preview-top">
+          <span>REPOST REAPER</span>
+          <span>REAPER PRO</span>
+        </div>
+        <div class="stat-box">
+          <div class="meta">Session Reaped</div>
+          <div class="stat-num">142</div>
+        </div>
+        <div class="log-box">
+          <div>[19:42:08] Reaped #140 (@creatorone)</div>
+          <div>[19:42:11] Skipped whitelisted @bestie</div>
+          <div>[19:42:14] Reaped #141 (@creatortwo)</div>
+          <div>[19:42:16] Reaped #142 (@creatorthree)</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="install">
+      <h2>Install in 30 Seconds</h2>
+      <p class="sub">Works on Windows, Mac, and Chromebook Chrome browsers.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Download &amp; Unzip</h3>
+          <p>Click <strong>Download Free (.ZIP)</strong> above and extract the file so you have a normal folder named <code>repost-reaper</code>.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Load in Chrome</h3>
+          <p>Open <code>chrome://extensions</code>, turn ON <strong>Developer mode</strong> (top right), click <strong>Load unpacked</strong>, and select the <code>repost-reaper</code> folder.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Start Reaping</h3>
+          <p>Go to <code>tiktok.com</code> → your <strong>Profile → Reposts</strong> tab, open the Repost Reaper icon, and hit <strong>Start Reaping</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Start Free. Unlock Unlimited Anytime.</h2>
+      <p class="sub">One-time license key for Pro — zero monthly subscriptions.</p>
+      <div class="tiers">
+        <div class="card tier">
+          <h3>Free Tier</h3>
+          <div class="price">$0 / forever</div>
+          <ul>
+            <li>• 50 repost wipes per day (resets at midnight)</li>
+            <li>• Safe &amp; Balanced human-like delay modes</li>
+            <li>• Self-healing anti-repost guard</li>
+            <li>• Automatic CAPTCHA pause protection</li>
+          </ul>
+          <a class="btn ghost" href="repost-reaper.zip" download>Download Free</a>
+        </div>
+        <div class="card tier pro">
+          <h3>Reaper PRO</h3>
+          <div class="price">One-Time License Key</div>
+          <ul>
+            <li>• Unlimited TikTok repost wipes (no 50/day cap)</li>
+            <li>• Turbo Speed mode (0.8s – 1.5s delays)</li>
+            <li>• Keyword &amp; Hashtag Filter (Only Reap or Skip)</li>
+            <li>• Creator Whitelist + Auto-Cooldown + .CSV Backup</li>
+          </ul>
+          <a class="btn primary" href="https://mickelly4.gumroad.com/l/qljxfx" target="_blank" rel="noopener">Unlock Reaper PRO</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>Repost Reaper © 2026 • Not affiliated with TikTok. Always use responsibly.</footer>
+  </div>
+</body>
+</html>
