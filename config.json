@@ -1,0 +1,16 @@
+{
+  "maintenanceMode": false,
+  "maintenanceMessage": "TikTok updated their layout. Patching Repost Reaper right now \u2014 check back shortly!",
+  "announcement": "",
+  "freeLimit": 50,
+  "checkoutUrl": "https://mickelly4.gumroad.com/l/qljxfx",
+  "selectors": {
+    "repostTab": "[data-e2e='repost-tab'], p[data-e2e='repost-tab'], div[data-e2e='repost-tab']",
+    "videoItems": "[data-e2e='user-repost-item'] a[href*='/video/']",
+    "repostButton": "[data-e2e='video-share-repost'], [data-e2e='browse-repost'], [data-e2e='repost-button'], [data-e2e='repost-icon'], [aria-label*='Repost' i], [title*='Repost' i]",
+    "shareButton": "[data-e2e='share-btn'], [data-e2e='video-share'], [aria-label*='Share' i]",
+    "nextButton": "button[data-e2e='arrow-right'], button[aria-label='Go to next video']",
+    "authorUsername": "[data-e2e='browse-username'], [data-e2e='video-author-uniqueid']",
+    "videoCaption": "[data-e2e='browse-video-desc'], [data-e2e='video-desc'], [data-e2e='new-desc-span']"
+  }
+}
